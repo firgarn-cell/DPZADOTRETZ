@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Стратегия развития корпуса СП7 до 2030 года</title>
+  <style>
+    @font-face { font-family: Unbounded; src: url("fonts/Unbounded-Medium.ttf") format("truetype"); font-weight: 500; }
+    @font-face { font-family: Unbounded; src: url("fonts/Unbounded-Bold.ttf") format("truetype"); font-weight: 700; }
+    @font-face { font-family: "Wix Madefor Display"; src: url("fonts/WixMadeforDisplay-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Wix Madefor Display"; src: url("fonts/WixMadeforDisplay-Medium.ttf") format("truetype"); font-weight: 500; }
+    @font-face { font-family: "Wix Madefor Display"; src: url("fonts/WixMadeforDisplay-SemiBold.ttf") format("truetype"); font-weight: 600; }
+    @font-face { font-family: "Wix Madefor Display"; src: url("fonts/WixMadeforDisplay-Bold.ttf") format("truetype"); font-weight: 700; }
+
+    :root {
+      --yellow: #f3d45e;
+      --yellow-deep: #efcb48;
+      --ink: #19191b;
+      --muted: #5f5f59;
+      --card: #f5f5f7;
+      --line: #ebeaed;
+      --green: #2ac15c;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #ececef; color: var(--ink); font-family: "Wix Madefor Display", sans-serif; }
+    body { display: grid; place-items: center; }
+    .deck { width: min(100vw, calc(100vh * 16 / 9)); height: min(100vh, calc(100vw * 9 / 16)); position: relative; background: #fff; overflow: hidden; }
+    .slide { display: none; height: 100%; padding: 3.2% 4.2% 7%; flex-direction: column; }
+    .slide.active { display: flex; }
+    header.top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2.2%; }
+    header.top img { height: 42px; width: auto; }
+    .formula { font-size: 14px; letter-spacing: 0.04em; color: var(--muted); }
+    .kicker { display: inline-flex; align-items: center; background: var(--yellow); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; width: fit-content; }
+    h1, h2 { font-family: Unbounded, sans-serif; font-weight: 700; letter-spacing: -0.03em; margin: 12px 0 16px; line-height: 1.12; }
+    h1 { font-size: clamp(28px, 3.4vw, 52px); max-width: 16ch; }
+    h2 { font-size: clamp(22px, 2.3vw, 36px); }
+    p, li { font-size: clamp(15px, 1.25vw, 20px); line-height: 1.35; }
+    .lead { font-size: clamp(18px, 1.5vw, 24px); max-width: 46ch; color: var(--ink); }
+    .muted { color: var(--muted); }
+    .grid { display: grid; gap: 14px; }
+    .g2 { grid-template-columns: 1fr 1fr; }
+    .g3 { grid-template-columns: 1fr 1fr 1fr; }
+    .g4 { grid-template-columns: repeat(4, 1fr); }
+    .card { background: var(--card); border-radius: 24px; padding: 18px 18px 16px; }
+    .card h3 { margin: 0 0 8px; font-family: Unbounded, sans-serif; font-size: clamp(14px, 1.15vw, 18px); font-weight: 700; }
+    .card p, .card li { margin: 0; font-size: clamp(13px, 1.05vw, 16px); }
+    .card ul { margin: 0; padding-left: 18px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: auto; }
+    .stat b { display: block; font-family: Unbounded, sans-serif; font-size: clamp(28px, 3vw, 48px); font-weight: 700; }
+    .stat span { color: var(--muted); font-size: 15px; }
+    .cover { background: #fff; }
+    .hero { background: var(--card); border-radius: 32px; padding: 28px 32px; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; }
+    .hero h1 { max-width: 18ch; }
+    footer.bar { position: absolute; left: 4.2%; right: 4.2%; bottom: 2.2%; display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 13px; }
+    .nav { display: flex; gap: 8px; }
+    button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: #111; color: #fff; cursor: pointer; font-size: 18px; }
+    .hint { font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; font-size: clamp(12px, 1vw, 15px); }
+    th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    @media (max-width: 800px) {
+      body { display: block; background: #fff; }
+      .deck { width: 100%; height: auto; min-height: 100vh; }
+      .slide { min-height: 100vh; padding: 20px 16px 88px; }
+      .g2, .g3, .g4, .stats { grid-template-columns: 1fr; }
+      h1 { font-size: 28px; max-width: none; }
+      h2 { font-size: 24px; }
+      header.top img { height: 34px; }
+      .formula { font-size: 12px; max-width: 42%; text-align: right; }
+      footer.bar { position: sticky; bottom: 0; left: 0; right: 0; background: #fff; padding: 10px 16px; margin: 0 -16px; }
+      .hint { display: none; }
+      .hero { min-height: 62vh; padding: 20px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .deck { width: 100vw; height: 100vh; }
+      .slide { display: flex; page-break-after: always; }
+      .nav, .hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck">
+    <section class="slide cover active">
+      <header class="top"><img src="img/logo.svg" alt="Сургутский институт экономики, управления и права"><div class="formula">Человек · Карьера · Регион</div></header>
+      <div class="hero">
+        <div class="kicker">Корпус СП7 · защита стратегии</div>
+        <h1>Стратегия развития до 2030 года</h1>
+        <p class="lead">Две кафедры, инженерный контур информационных систем и педагогические программы с собственными задачами. Ориентир — 2035 год.</p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <header class="top"><img src="img/logo.svg" alt=""><div class="formula">Паспорт</div></header>
+      <div class="kicker">Модель корпуса</div>
+      <h2>Две кафедры в одном корпусе</h2>
+      <div class="grid g2">
+        <div class="card">
+          <h3>Информационные системы</h3>
+          <p>09.02.07, 09.02.11 и новое направление 09.02.13. Студия переозвучки и монтажа фильмов виртуальной реальности на базе 30 уже закупленных очков.</p>
+        </div>
+        <div class="card">
+          <h3>Объединённая педагогическая</h3>
+          <p>Дошкольное, дополнительное и коррекционное образование. Программы сохраняются, у каждой — свой контур развития.</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>5</b><span>групп 09.02.07 и 09.02.11</span></div>
+        <div class="stat"><b>30</b><span>очков виртуальной реальности</span></div>
+        <div class="stat"><b>ноябрь</b><span>Demo Day №1</span></div>
+        <div class="stat"><b>декабрь</b><span>сессия 1 семестра</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <header class="top"><img src="img/logo.svg" alt=""><div class="formula">Информационные системы</div></header>
+      <div class="kicker">Инженерный контур</div>
+      <h2>Продукт, который можно показать</h2>
+      <div class="grid g3">
+        <div class="card"><h3>09.02.11</h3><p>Основной контур разработки и управления программным обеспечением.</p></div>
+        <div class="card"><h3>09.02.13</h3><p>Интеграция решений с применением технологий искусственного интеллекта.</p></div>
+        <div class="card"><h3>Студия</h3><p>Сценарий, запись и переозвучка, монтаж, просмотр в виртуальной реальности.</p></div>
+      </div>
+      <p class="muted" style="margin-top:18px">Критерий совместного цифрового продукта — инженерный стек, внешний пользователь и измеримый результат. Содержание воспитания и методики остаётся зоной педагогической кафедры.</p>
+    </section>
+
+    <section class="slide">
+      <header class="top"><img src="img/logo.svg" alt=""><div class="formula">Педагогика</div></header>
+      <div class="kicker">Три программы — один контур управления</div>
+      <h2>У каждой программы свои задачи</h2>
+      <div class="grid g3">
+        <div class="card"><h3>44.02.01</h3><p>Практика в дошкольной организации, работа с родителями, цифровое портфолио воспитателя.</p></div>
+        <div class="card"><h3>44.02.03</h3><p>Креативные форматы, события, проектные лаборатории дополнительного образования.</p></div>
+        <div class="card"><h3>44.02.05</h3><p>Инклюзия, адаптивные материалы, профильные партнёры.</p></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <header class="top"><img src="img/logo.svg" alt=""><div class="formula">44.02.01</div></header>
+      <div class="kicker">Дошкольное образование</div>
+      <h2>Практика, семья, портфолио</h2>
+      <div class="grid g3">
+        <div class="card"><h3>Практика</h3><p>Наблюдение и занятия на площадках партнёров с первого семестра. У каждой группы — договорённость с дошкольной организацией.</p></div>
+        <div class="card"><h3>Родители</h3><p>Консультации, совместные события, обратная связь. Не менее двух событий с родителями на группу за учебный год.</p></div>
+        <div class="card"><h3>Портфолио</h3><p>Конспекты, фиксация практики, отзыв наставника и самооценка. К концу 2026 года — у всех студентов первого курса.</p></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>25</b><span>бюджетных мест</span></div>
+        <div class="stat"><b>65</b><span>платных мест</span></div>
+        <div class="stat"><b>1</b><span>модельная группа</span></div>
+        <div class="stat"><b>2027</b><span>пакет 44.02.04</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <header class="top"><img src="img/logo.svg" alt=""><div class="formula">44.02.01</div></header>
+      <div class="kicker">Что добавило направление</div>
+      <h2>Дошкольный контур до 2027 года</h2>
+      <div class="grid g2">
+        <div class="card"><h3>Мастерская для школьников</h3><p>Мастер-классы, проба профессии, клуб «Юный педагог». Не менее шести мероприятий и охват не менее 100 школьников.</p></div>
+        <div class="card"><h3>Банк разработок</h3><p>Конспекты, рабочие программы, фонды оценочных средств. Не менее 30 материалов и одно–два электронных пособия.</p></div>
+        <div class="card"><h3>Форум</h3><p>«Детство. Карьера. Регион» в апреле 2027 года: не менее 50 участников и пяти практикующих воспитателей.</p></div>
+        <div class="card"><h3>44.02.04</h3><p>Специальное дошкольное образование: программа, фонды оценочных средств и пакет на лицензирование к апрелю 2027 года.</p></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <header class="top"><img src="img/logo.svg" alt=""><div class="formula">Партнёры дошкольного контура</div></header>
+      <div class="kicker">Колледж — детский сад — семья</div>
+      <h2>На кого опирается подготовка воспитателя</h2>
+      <div class="grid g2">
+        <div class="card"><h3>Площадки</h3><p>Муниципальные дошкольные организации Сургута, управление образования, территориальная психолого-медико-педагогическая комиссия.</p></div>
+        <div class="card"><h3>Профессиональное сообщество</h3><p>Федеральный проект «Профессионалитет» и инновационная площадка Международной педагогической академии дошкольного образования.</p></div>
+        <div class="card"><h3>Содержание</h3><p>Речевое развитие и инклюзивная подготовка: задержка психического развития, тяжёлые нарушения речи, расстройства аутистического спектра, нарушения слуха и зрения.</p></div>
+        <div class="card"><h3>Совместная работа</h3><p>Наработки по инклюзии используются вместе с контуром 44.02.05. Учебные ролики можно готовить со студией корпуса.</p></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <header class="top"><img src="img/logo.svg" alt=""><div class="formula">44.02.03 и 44.02.05</div></header>
+      <div class="kicker">Дополнительное и коррекционное образование</div>
+      <h2>Событие и адаптивный материал — тоже продукт</h2>
+      <div class="grid g2">
+        <div class="card">
+          <h3>44.02.03</h3>
+          <ul>
+            <li>креативные форматы занятий и программ;</li>
+            <li>события корпуса как учебный полигон;</li>
+            <li>проектные лаборатории для конкретной аудитории.</li>
+          </ul>
+          <p style="margin-top:10px">К 2027 году: не менее трёх событий и двух лабораторий в семестре.</p>
+        </div>
+        <div class="card">
+          <h3>44.02.05</h3>
+          <ul>
+            <li>инклюзивные практики на площадках;</li>
+            <li>адаптивные учебные материалы;</li>
+            <li>школы, центры, специалисты сопровождения.</li>
+          </ul>
+          <p style="margin-top:10px">К 2027 году: партнёры закреплены, комплект материалов есть в портфолио.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <header class="top"><img src="img/logo.svg" alt=""><div class="formula">Кадры</div></header>
+      <div class="kicker">Повышение квалификации</div>
+      <h2>Промпт-инженер искусственного интеллекта</h2>
+      <div class="grid g2">
+        <div class="card"><h3>Что разрабатываем</h3><p>Постановка учебной и рабочей задачи, формулировка промпта, проверка результата человеком, персональные данные и академическая честность.</p></div>
+        <div class="card"><h3>Как реализуем</h3><p>Пилотный поток для педагогов корпуса в 2026–2027 учебном году. Затем курс входит в регулярную линейку повышения квалификации.</p></div>
+      </div>
+      <p class="muted" style="margin-top:18px">Ответственные: кафедра информационных систем совместно с объединённой педагогической кафедрой.</p>
+    </section>
+
+    <section class="slide">
+      <header class="top"><img src="img/logo.svg" alt=""><div class="formula">2026–2027</div></header>
+      <div class="kicker">План действий</div>
+      <h2>Что запускаем в этом учебном году</h2>
+      <table>
+        <thead><tr><th>Действие</th><th>Срок</th><th>Результат</th></tr></thead>
+        <tbody>
+          <tr><td>Объединение педагогических направлений</td><td>февраль 2027</td><td>Приказ или положение, программы в одном контуре</td></tr>
+          <tr><td>Запуск 09.02.13 и студии виртуальной реальности</td><td>2026–2027</td><td>Первые модули; не менее трёх учебных продуктов студии</td></tr>
+          <tr><td>Контуры 44.02.01, 44.02.03, 44.02.05</td><td>июнь 2027</td><td>Практика, события, партнёры и портфолио по каждой программе</td></tr>
+          <tr><td>Мастерская, банк, форум, пакет 44.02.04</td><td>апрель 2027</td><td>100 школьников, 30 материалов, 50 участников форума, пакет на лицензирование</td></tr>
+          <tr><td>Курс «Промпт-инженер искусственного интеллекта»</td><td>май 2027</td><td>Программа утверждена, пилотный поток проведён</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="slide">
+      <header class="top"><img src="img/logo.svg" alt=""><div class="formula">Показатели</div></header>
+      <div class="kicker">Куда движемся</div>
+      <h2>Ориентиры 2027 и 2030</h2>
+      <div class="grid g3">
+        <div class="card"><h3>2027</h3><p>Две кафедры. Запущен 09.02.13. Студия даёт не менее трёх продуктов. Контуры педагогических программ исполняются. Проведён пилот курса.</p></div>
+        <div class="card"><h3>2030</h3><p>Трудоустройство или свой продукт выпускников информационных систем — не менее 70 процентов. Demo Day не реже двух раз в год. Портфолио — у всех студентов дошкольного контура.</p></div>
+        <div class="card"><h3>2035</h3><p>Корпус — центр экосистемы института: направление искусственного интеллекта, медиаслой и устойчивый педагогический кластер.</p></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <header class="top"><img src="img/logo.svg" alt=""><div class="formula">Ресурсы</div></header>
+      <div class="kicker">Запрос институту</div>
+      <h2>Что нужно для запуска</h2>
+      <div class="grid g2">
+        <div class="card"><h3>Организация</h3><p>Сопровождение объединения педагогических направлений и поддержка запуска 09.02.13.</p></div>
+        <div class="card"><h3>Инфраструктура</h3><p>Дооснащение студии виртуальной реальности, сервер или облако под реестр и медиаархив.</p></div>
+        <div class="card"><h3>Дошкольный контур</h3><p>Поддержка лицензирования 44.02.04, расширение договоров практики, оборудование медиасопровождения, площадка форума.</p></div>
+        <div class="card"><h3>Кадры</h3><p>Слоты микрообучения и сопровождение курса «Промпт-инженер искусственного интеллекта».</p></div>
+      </div>
+    </section>
+
+    <section class="slide cover">
+      <header class="top"><img src="img/logo.svg" alt=""><div class="formula">Человек · Карьера · Регион</div></header>
+      <div class="hero">
+        <div class="kicker">Позиция корпуса</div>
+        <h1>Готовый к результату выпускник</h1>
+        <p class="lead">Совместная работа кафедр строится через проекты с измеримым результатом для студента, работодателя и региона.</p>
+      </div>
+    </section>
+
+    <footer class="bar">
+      <div>Сургутский институт экономики, управления и права · корпус СП7</div>
+      <div class="hint">Стрелки или пробел — следующий слайд</div>
+      <div class="nav"><button type="button" id="prev" aria-label="Назад">←</button><button type="button" id="next" aria-label="Вперёд">→</button></div>
+      <div id="num">1 / 13</div>
+    </footer>
+  </div>
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    let i = 0;
+    const num = document.getElementById('num');
+    function show(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+      num.textContent = (i + 1) + ' / ' + slides.length;
+    }
+    document.getElementById('next').onclick = () => show(i + 1);
+    document.getElementById('prev').onclick = () => show(i - 1);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(i + 1); }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(i - 1); }
+      if (e.key === 'Home') show(0);
+      if (e.key === 'End') show(slides.length - 1);
+    });
+    show(0);
+  </script>
+</body>
+</html>
